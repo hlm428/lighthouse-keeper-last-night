@@ -25,6 +25,11 @@ const STAGES = {
     state.selectedItem = 'lens';
     state.stepIndex = 2;
     state.dialogue = LINES.chestOpen;
+    // R3 close framing: this shot is a close-up of the open chest + lens,
+    // not the wide room (body.shot-chest in index.html zooms the canvas
+    // onto the chest). Gameplay is untouched: the class only exists on
+    // the ?shot=chest staging page.
+    document.body.classList.add('shot-chest');
   },
   ending: (state) => {
     state.screen = 'ending';
